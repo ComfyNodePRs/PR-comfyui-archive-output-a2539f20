@@ -7,9 +7,13 @@ on:
     paths:
       - 'pyproject.toml'
 
+permissions:
+  issues: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'jonstreeter' }}
 
     steps:
       - name: Checkout code
